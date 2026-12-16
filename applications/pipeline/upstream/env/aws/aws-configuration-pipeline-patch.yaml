@@ -36,6 +36,8 @@ spec:
             - name: OBJECTSTORECONFIG_SECRETACCESSKEY
               value: ""
               valueFrom: null
+            - name: DBCONFIG_MYSQLCONFIG_EXTRAPARAMS
+              value: '{"charset":"utf8mb4"}'
           name: ml-pipeline-api-server
 ---
 apiVersion: v1
