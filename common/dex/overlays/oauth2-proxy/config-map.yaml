@@ -12,8 +12,8 @@ data:
     web:
       http: 0.0.0.0:5556
     logger:
-      level: "debug"
-      format: text
+      level: "info"
+      format: json
     oauth2:
       skipApprovalScreen: true
     enablePasswordDB: true
