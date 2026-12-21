@@ -18,6 +18,12 @@ spec:
   jwtRules:
   - issuer: http://dex.auth.svc.cluster.local:5556/dex
 
+    # Set so istiod keeps serving the last good keys while Dex is unreachable,
+    # instead of pushing a reject-all JWKS on every config push. The host is
+    # deliberately not the FQDN: an exact mesh hostname makes hybrid-mode Envoy
+    # fetch the keys itself with a fixed 5m cache, which outlasts Dex key rotation.
+    jwksUri: http://dex.auth.svc:5556/dex/keys
+
     # `forwardOriginalToken` is not strictly required to be true.
     # there are pros and cons to each value:
     #  - true: the original token is forwarded to the destination service
